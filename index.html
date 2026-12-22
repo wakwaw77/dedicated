@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Videos</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: sans-serif; background: black; color: white; overflow: hidden; height: 100vh; height: 100dvh; }
+#videoBarang { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; background: black; }
+
+/* ATAS - V KIRI, VIDEOS TENGAH, LIVE KANAN */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 5; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, rgba(0,0,0,0.6), transparent); }
+.logo-v { font-size: 34px; font-weight: 900; text-shadow: 2px 2px 0 #ff2d55, -1px -1px 0 #00e5ff; }
+.top-tengah { font-size: 22px; font-weight: 900; border-bottom: 3px solid white; padding-bottom: 3px; }
+.live { border: 1.5px solid white; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; animation: kedip 1s infinite; }
+@keyframes kedip { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* BAWAH - INFO PRODUK */
+.info { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; padding: 15px; padding-bottom: 25px; background: linear-gradient(0deg, rgba(0,0,0,0.85), transparent); text-align: left; }
+.avatar { display: flex; align-items: center; gap: 8px; }
+.avatar-logo { width: 38px; height: 38px; border-radius: 50%; background: black; border: 2px solid #ff2d55; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; text-shadow: 1px 1px 0 #ff2d55, -1px -1px 0 #00e5ff; }
+.info .username { font-size: 17px; font-weight: bold; } .info .username span { color: #00e5ff; }
+.info h3 { font-size: 18px; margin-top: 8px; line-height: 1.3; }
+.info p { font-size: 13px; color: #ddd; margin-top: 6px; }
+
+/* POPUP GEDE - TANPA X, TANPA KONFIRMASI, TANPA NANTI SAJA */
+.popup-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 99; align-items: center; justify-content: center; }
+.popup-box { width: 94%; max-width: 450px; text-align: center; background: linear-gradient(180deg, #0a1240, #0a0a2e); border: 1.5px solid #4d5bff; border-radius: 26px; padding: 40px 22px; min-height: 82vh; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 0 50px rgba(80,100,255,0.5); }
+.icon-v { width: 110px; height: 110px; margin: 0 auto 30px auto; border-radius: 50%; border: 2.5px solid #7b5cff; display: flex; align-items: center; justify-content: center; font-size: 65px; font-weight: 900; background: rgba(123,92,255,0.15); text-shadow: 2px 2px 0 #ff2d55, -1px -1px 0 #00e5ff; box-shadow: 0 0 40px rgba(123,92,255,0.6); }
+.popup-box h2 { font-size: 34px; margin-bottom: 12px; }
+.popup-box p { color: #c9d1ff; font-size: 15px; margin-bottom: 30px; }
+.btn-lanjut { width: 100%; background: linear-gradient(90deg, #2f7bff, #8b5cff); color: white; border: none; padding: 19px; border-radius: 50px; font-size: 23px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<video id="videoBarang" autoplay muted loop playsinline></video>
+
+<div class="top">
+  <div class="logo-v">V</div>
+  <div class="top-tengah">Videos</div>
+  <div class="live">((•)) LIVE</div>
+</div>
+
+<div class="info">
+  <div class="avatar">
+    <div class="avatar-logo">V</div>
+    <div class="username">videos <span>✓</span></div>
+  </div>
+  <h3 id="judulProduk">BLENDGO Mini Portable Blender</h3>
+  <p id="deskripsiProduk">Jus stroberi segar cuma 30 detik! 🍓 #portableblender #blendgo #jussegar</p>
+</div>
+
+<div class="popup-bg" id="popup">
+  <div class="popup-box">
+    <div class="icon-v">V</div>
+    <h2>Lanjut ke produk</h2>
+    <p>Lihat detail dan beli langsung di toko resmi</p>
+    <button class="btn-lanjut" onclick="keShopee()">Lanjut</button>
+  </div>
+</div>
+
+<script>
+// ===========================================
+// ATUR DI SINI AJA KAK, JEJERIN - CUMA EDIT INI
+// ===========================================
+var LINK_IMGUR = "https://i.imgur.com/GANTI-LINK-VIDEO-KAKAK.mp4";
+var LINK_SHOPEE = "https://shopee.co.id/ISI-LINK-SHOPEE-KAKAK-DISINI";
+var DETIK_POPUP = 15;
+var JUDUL_PRODUK = "BLENDGO Mini Portable Blender";
+var DESKRIPSI_PRODUK = "Jus stroberi segar cuma 30 detik! 🍓 #portableblender #blendgo #jussegar";
+// ===========================================
+
+document.getElementById('videoBarang').src = LINK_IMGUR;
+document.getElementById('judulProduk').innerText = JUDUL_PRODUK;
+document.getElementById('deskripsiProduk').innerText = DESKRIPSI_PRODUK;
+var video = document.getElementById('videoBarang');
+
+setTimeout(function() {
+  document.getElementById('popup').style.display = 'flex';
+  video.pause();
+}, DETIK_POPUP * 1000);
+
+function keShopee() {
+  window.open(LINK_SHOPEE, '_blank');
+  document.getElementById('popup').style.display = 'none';
+  video.play();
+}
+</script>
+
+</body>
+</html>
